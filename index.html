@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hephaestus e-Shrine | Divine Patron of Digital Craftspeople</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #FFD700;
+            --dark-gold: #B8860B;
+            --bronze: #CD7F32;
+            --dark-bronze: #8B4513;
+            --fire-orange: #FF6B35;
+            --fire-red: #FF4444;
+            --ash-gray: #2C2C2C;
+            --stone-gray: #1A1A1A;
+            --smoke: rgba(255, 255, 255, 0.1);
+            --text-light: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--stone-gray) 0%, var(--ash-gray) 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--fire-orange);
+            border-radius: 50%;
+            animation: float-up 8s infinite linear;
+            opacity: 0;
+            box-shadow: 0 0 6px var(--fire-orange);
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .flame-icon {
+            display: inline-block;
+            animation: flicker 2s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--fire-orange), var(--primary-gold));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--fire-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            to { text-shadow: 0 0 30px rgba(255, 107, 53, 0.8); }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary-gold);
+            border-bottom: 2px solid var(--bronze);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--dark-gold);
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Hero Section */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--fire-orange);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-red));
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 1rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--bronze);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            font-weight: bold;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Code blocks */
+        .code-block {
+            background: var(--stone-gray);
+            border: 1px solid var(--bronze);
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: 'CODE';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--bronze);
+            color: var(--stone-gray);
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--fire-orange), var(--primary-gold));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 2rem 0;
+            padding: 1rem 2rem;
+            width: calc(50% - 2rem);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid var(--bronze);
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+        }
+
+        .timeline-item::before {
+            content: '🔥';
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 30px;
+            background: var(--stone-gray);
+            border: 2px solid var(--primary-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -45px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -45px;
+        }
+
+        /* Forge Animation */
+        .forge-animation {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(180deg, transparent, rgba(255, 107, 53, 0.2));
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        .hammer {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: hammer-strike 2s infinite;
+        }
+
+        @keyframes hammer-strike {
+            0%, 100% { transform: translateX(-50%) rotate(-30deg) translateY(0); }
+            50% { transform: translateX(-50%) rotate(10deg) translateY(20px); }
+        }
+
+        .anvil {
+            position: absolute;
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+        }
+
+        .spark {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            animation: spark-fly 1s infinite;
+        }
+
+        @keyframes spark-fly {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--spark-x), var(--spark-y));
+                opacity: 0;
+            }
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--bronze), var(--dark-bronze));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--stone-gray);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--bronze);
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-gold);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: calc(100% - 40px);
+                margin-left: 40px !important;
+            }
+
+            .timeline-item::before {
+                left: -30px !important;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--stone-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-text {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-text">🔥 Igniting the Forge...</div>
+    </div>
+
+    <!-- Particle Background -->
+    <div id="particles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="flame-icon">🔥</span>
+                Hephaestus e-Shrine
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#mythology">Mythology</a></li>
+                <li><a href="#creations">Creations</a></li>
+                <li><a href="#dev-hub">Dev Hub</a></li>
+                <li><a href="#forge">Virtual Forge</a></li>
+                <li><a href="#scriptorium">Scriptorium</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#offerings">Offerings</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Ignite the Forge Within</h1>
+                <p class="tagline">Where sparks become ideas, and ideas become code</p>
+                <p style="font-size: 1.3rem; margin: 2rem 0;">
+                    Divine Patron of Programmers, AI Developers & Digital Craftspeople
+                </p>
+                <p style="font-style: italic; font-size: 1.1rem; color: var(--dark-gold);">
+                    "In the beginning was the Word, and the Word was Code, and the Code was with Hephaestus."
+                </p>
+                <div style="margin-top: 3rem;">
+                    <a href="#mythology" class="cta-button">Explore the Myths</a>
+                    <a href="#dev-hub" class="cta-button">Join the Forge</a>
+                </div>
+                
+                <div class="stats-grid" style="margin-top: 4rem;">
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">∞</div>
+                        <div>Bugs Squashed</div>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">24/7</div>
+                        <div>Sacred Flame Burns</div>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">42</div>
+                        <div>Divine Algorithms</div>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <div class="stat-number">1337</div>
+                        <div>Elite Smiths</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mythology Section -->
+    <section id="mythology">
+        <div class="container">
+            <h1>Mythology</h1>
+            
+            <h2>Divine Origins</h2>
+            <div class="card-grid fade-in">
+                <div class="card">
+                    <h3>Birth and Early Trials</h3>
+                    <p>Cast from Olympus by his own mother due to physical imperfection, Hephaestus fell for nine years before finding sanctuary. This exile forged an unquenchable drive for perfection through craft.</p>
+                    <p>Like many programmers who find solace in the logic of code when the world seems chaotic, Hephaestus discovered that isolation breeds innovation.</p>
+                </div>
+                <div class="card">
+                    <h3>The Return to Olympus</h3>
+                    <p>Dionysus eventually coaxed Hephaestus back with wine and celebration—proving that even the most dedicated craftspeople need community and joy.</p>
+                    <p>This reconciliation reminds us that the best technical solutions often emerge from collaborative discussions over coffee, beer, or the beverage of choice.</p>
+                </div>
+                <div class="card">
+                    <h3>The Volcanic Forge</h3>
+                    <p>Mount Etna serves as the legendary workshop, where smoke and thunder mark the heartbeat of creation. Ancient poets described anvils ringing like earthquake shocks.</p>
+                    <p>Today, we might recognize these sounds as the hum of server farms and the rhythmic clicking of mechanical keyboards in late-night coding sessions.</p>
+                </div>
+            </div>
+
+            <h2>Sacred Relationships</h2>
+            <div class="timeline fade-in">
+                <div class="timeline-item">
+                    <h3>Athena - The Architect</h3>
+                    <p>Wisdom personified, representing the planning phase that must precede creation. Their collaborations produced Athens' most sophisticated marvels—the ancient equivalent of when UX designers and backend developers achieve perfect harmony.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Aphrodite - The Beauty Standard</h3>
+                    <p>The tumultuous marriage between function and form. Their relationship reminds us that beautiful interfaces and solid functionality don't always coexist peacefully, but when they do, magic happens.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Apollo - The Documentation Deity</h3>
+                    <p>Professional rivalry between Apollo's structured, well-documented code and Hephaestus' pragmatic "it works, ship it" approach. Both have their place in the software development lifecycle.</p>
+                </div>
+            </div>
+
+            <h2>Modern Syncretism</h2>
+            <div class="card">
+                <h3>The Forge Oath</h3>
+                <p style="font-size: 1.3rem; text-align: center; color: var(--primary-gold); margin: 2rem 0;">
+                    "By anvil, flame, and commit history—let this build succeed."
+                </p>
+                <h4>Sacred Rituals of the Digital Age:</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li>☕ <strong>The Morning Compilation:</strong> Daily build rituals that prepare the workspace</li>
+                    <li>🔥 <strong>Coffee Ceremonies:</strong> Caffeine libations that fuel the creative fire</li>
+                    <li>👁️ <strong>Code Reviews:</strong> Peer examination of work, like master smiths inspecting apprentice pieces</li>
+                    <li>🚀 <strong>Deploy Fridays:</strong> The ultimate test of faith in one's craftsmanship</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creations Section -->
+    <section id="creations">
+        <div class="container">
+            <h1>Legendary Creations</h1>
+            
+            <h2>Talos - The First IoT Device</h2>
+            <div class="card fade-in">
+                <h3>Mythological Specifications</h3>
+                <div class="code-block">
+Bronze Giant v1.0
+├── OS: TalosOS (custom embedded system)
+├── Sensors: Divine Optics™ intrusion detection
+├── Response: Kinetic Boulder Launcher API
+├── Power: Ichor-based renewable energy
+└── Authentication: Single bronze nail (DEPRECATED)
+                </div>
+                <p><strong>The Exploit:</strong> Sorceress Medea discovered Talos' critical vulnerability—a single point of failure in his ankle nail. Through social engineering, she convinced him to remove this "authentication token," causing catastrophic system failure.</p>
+                <p><strong>Modern Lessons:</strong> Always implement redundant security measures. Single points of failure are engineering sins, not features.</p>
+            </div>
+
+            <h2>Shield of Achilles - Procedural World Generation</h2>
+            <div class="card fade-in">
+                <h3>Technical Achievement</h3>
+                <p>The shield displayed an entire cosmos in concentric rings—arguably the first real-time world simulation. Cities rose and fell, seasons changed, wars played out, all rendered in precious metals with zero latency.</p>
+                <div class="code-block">
+Cosmic Shield Renderer v∞
+├── World Generator: Infinite procedural civilization engine
+├── Time API: Past/present/future state management  
+├── Reality Layers: Urban/rural/divine/mortal rendering contexts
+├── Conflict Resolution: Dynamic war/peace state transitions
+└── Aesthetic Engine: Divine beauty optimization algorithms
+                </div>
+            </div>
+
+            <h2>Pandora - The First Software Release</h2>
+            <div class="card fade-in">
+                <h3>Critical Bug Report</h3>
+                <div class="code-block">
+SEVERITY: Critical
+ISSUE: Curiosity module lacks bounds checking
+REPRODUCTION: 
+1. Deploy Pandora instance
+2. Provide container with unknown contents
+3. Wait for inevitable exploration behavior
+RESULT: Uncontained release of all system processes
+WORKAROUND: Hope.exe remains functional after system crash
+                </div>
+                <p><strong>Lessons Learned:</strong> The importance of thorough QA testing, proper exception handling, gradual feature rollouts, and always maintaining backup systems.</p>
+            </div>
+
+            <h2>Automata Maids - The First AI Assistants</h2>
+            <div class="card-grid fade-in">
+                <div class="card">
+                    <h3>Design Philosophy</h3>
+                    <p>Golden construction for corrosion resistance and aesthetic appeal. These divine assistants could think, speak, and anticipate needs—the direct ancestors of modern AI assistants.</p>
+                </div>
+                <div class="card">
+                    <h3>Legacy Code Issues</h3>
+                    <div class="code-block">
+class AutomataMaid:
+    def __init__(self):
+        self.material = "divine_gold"
+        self.ethics_module = None  # TODO: Implement
+        self.curiosity_level = float('inf')  # Bug
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dev Hub Section -->
+    <section id="dev-hub">
+        <div class="container">
+            <h1>Dev Hub</h1>
+            
+            <h2>Sacred Code Repositories</h2>
+            <div class="card-grid fade-in">
+                <div class="card">
+                    <h3>🔥 forge.js</h3>
+                    <p>WebGL particle effects library for metalworking animations. Create stunning fire effects and forge simulations in your web applications.</p>
+                    <div class="code-block">
+npm install @hephaestus/forge
+import { Forge } from '@hephaestus/forge';
+const forge = new Forge();
+forge.ignite();
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>👁️ cyclops-test</h3>
+                    <p>Single-focus testing framework for laser-precise verification. One test, one purpose, unwavering focus.</p>
+                    <div class="code-block">
+const cyclops = require('cyclops-test');
+cyclops.focus('critical-path')
+  .test('should never fail')
+  .expect(true).always();
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>⚡ divine-fire</h3>
+                    <p>Performance monitoring with flame graph visualizations. See where your code burns the brightest.</p>
+                    <div class="code-block">
+import DivineFire from 'divine-fire';
+DivineFire.monitor(yourApp)
+  .visualize('flame')
+  .threshold(100);
+                    </div>
+                </div>
+            </div>
+
+            <h2>Forge Academy</h2>
+            <div class="timeline fade-in">
+                <div class="timeline-item">
+                    <h3>🎯 From Clay to Code</h3>
+                    <p>Understanding basic programming concepts through pottery metaphors. Variables are like clay—moldable, shapeable, but requiring skill to craft into something useful.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>🔨 Tempering Your Logic</h3>
+                    <p>Just as blacksmiths temper metal through heating and cooling cycles, programmers strengthen their logic through iterative debugging and refactoring.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>⚒️ Forging Functions</h3>
+                    <p>Creating reusable components is like crafting standardized tools. Once perfected, they serve countless projects.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>👁️ Cyclops Architecture</h3>
+                    <p>Single-responsibility microservices design. Like the Cyclopes, each service should do one thing exceptionally well.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>🌟 Divine Parallelism</h3>
+                    <p>Concurrent programming concepts illustrated through the mythological workshop where multiple Cyclopes work simultaneously.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>🔥 Eternal Flame Patterns</h3>
+                    <p>Long-running process management and service reliability. Keep your systems burning bright through all challenges.</p>
+                </div>
+            </div>
+
+            <h2>Monthly Challenges</h2>
+            <div class="card-grid fade-in">
+                <div class="card">
+                    <h3>The Cyclops Challenge</h3>
+                    <p>Write a single function that solves a complex problem. No helper functions, no classes—just pure, focused problem-solving.</p>
+                    <p><strong>This Month:</strong> Implement a complete JSON parser in one function.</p>
+                </div>
+                <div class="card">
+                    <h3>Golden Touch Refactoring</h3>
+                    <p>Take legacy code and transform it into something beautiful and maintainable. Before and after submissions celebrated in the Gallery.</p>
+                    <p><strong>This Month:</strong> Refactor a 500+ line function into clean, modular code.</p>
+                </div>
+                <div class="card">
+                    <h3>Shield of Testing</h3>
+                    <p>Build comprehensive test coverage for a project. Like Achilles' shield showing all of reality, your tests should cover all scenarios.</p>
+                    <p><strong>This Month:</strong> Achieve 100% coverage on a real-world API.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Forge Section -->
+    <section id="forge">
+        <div class="container">
+            <h1>Virtual Forge</h1>
+            
+            <div class="forge-animation">
+                <div class="hammer">🔨</div>
+                <div class="anvil">⬛</div>
+            </div>
+
+            <h2>Interactive Smithy</h2>
+            <div class="card fade-in">
+                <h3>Forge Your Code</h3>
+                <p>Experience coding as metalworking in our interactive environment:</p>
+                <ul style="list-style: none; padding: 0;">
+                    <li>🔥 <strong>Heat Controls:</strong> Adjust compilation optimization levels</li>
+                    <li>⚒️ <strong>Anvil Surface:</strong> Code editor with bronze and gold themes</li>
+                    <li>🔨 <strong>Hammer Tools:</strong> Refactoring utilities and transformations</li>
+                    <li>💧 <strong>Quench Tank:</strong> Testing environment with visual feedback</li>
+                    <li>✨ <strong>Spark Generation:</strong> Real-time syntax checking with effects</li>
+                    <li>🎨 <strong>Metal Stress Testing:</strong> Load testing visualizations</li>
+                    <li>🧪 <strong>Alloy Mixing:</strong> Dependency management interface</li>
+                    <li>📐 <strong>Sacred Geometry:</strong> Algorithm visualization patterns</li>
+                </ul>
+            </div>
+
+            <h2>Forge Tools</h2>
+            <div class="card-grid fade-in">
+                <div class="card">
+                    <h3>Code Tempering</h3>
+                    <p>Strengthen your code through iterative improvement cycles. Each pass through the forge makes it more resilient.</p>
+                    <button class="cta-button" style="width: 100%;">Launch Tempering Tool</button>
+                </div>
+                <div class="card">
+                    <h3>Pattern Anvil</h3>
+                    <p>Shape your code using proven design patterns. Select from our library of divine templates.</p>
+                    <button class="cta-button" style="width: 100%;">Open Pattern Library</button>
+                </div>
+                <div class="card">
+                    <h3>Spark Inspector</h3>
+                    <p>Visualize code execution with fire-themed debugging tools. See where the heat is highest.</p>
+                    <button class="cta-button" style="width: 100%;">Start Inspection</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scriptorium Section -->
+    <section id="scriptorium">
+        <div class="container">
+            <h1>Scriptorium</h1>
+            
+            <h2>Chronicles of the Digital Forge</h2>
+            
+            <div class="card fade-in">
+                <h3>📅 2025-07-28: The CUDA Cyclops - GPU Threading as Divine Labor</h3>
+                <p>Modern GPUs with thousands of cores mirror Hephaestus' workshop, where countless Cyclopes hammer away in perfect synchronization. Each thread block represents a forge, each warp a coordinated hammering sequence.</p>
+                <p>Just as the Cyclopes never tired, GPU cores execute instructions without fatigue, turning raw data into refined computation through collective effort. This article explores how ancient workshop principles translate into modern parallel processing paradigms.</p>
+                <a href="#" class="cta-button">Read Full Article</a>
+            </div>
+
+            <div class="card fade-in">
+                <h3>📅 2025-07-15: Debugging with Divine Fire - Error Handling in Ancient Style</h3>
+                <p>How the mythological approach to problem-solving translates into modern debugging techniques and resilient code design. When Hephaestus crafted, he didn't just create—he tested, refined, and perfected.</p>
+                <p>Learn the sacred art of defensive programming, where every potential failure is anticipated and handled with divine grace.</p>
+                <a href="#" class="cta-button">Read Full Article</a>
+            </div>
+
+            <div class="card fade-in">
+                <h3>📅 2025-07-01: Prometheus vs Hephaestus - The Great Fire Debate</h3>
+                <p>A mythological perspective on open source culture, examining why Hephaestus earned his fire through craft while Prometheus stole it. This philosophical exploration draws parallels between earned expertise and borrowed knowledge.</p>
+                <p>Discover why building from scratch versus using libraries mirrors this ancient debate about the nature of divine fire.</p>
+                <a href="#" class="cta-button">Read Full Article</a>
+            </div>
+
+            <h2>Technical Mysticism Series</h2>
+            <div class="card-grid fade-in">
+                <div class="card">
+                    <h3>Database Design from Olympus</h3>
+                    <p>The hierarchical structure of the Greek pantheon offers profound insights into relational database design. Zeus as the primary key, with foreign key relationships cascading down.</p>
+                </div>
+                <div class="card">
+                    <h3>Exception Handling: Pandora's Box</h3>
+                    <p>The myth of Pandora teaches us about uncontrolled exception propagation. When curiosity overrode caution, exceptions bubbled up through the entire system.</p>
+                </div>
+                <div class="card">
+                    <h3>Memory Leaks in the River Lethe</h3>
+                    <p>The river of forgetfulness provides a perfect metaphor for memory management. Objects that should be garbage collected remain in memory.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h1>Gallery</h1>
+            
+            <h2>Community Creations</h2>
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item">🔥</div>
+                <div class="gallery-item">⚒️</div>
+                <div class="gallery-item">⚡</div>
+                <div class="gallery-item">🛡️</div>
+                <div class="gallery-item">⚙️</div>
+                <div class="gallery-item">🎨</div>
+                <div class="gallery-item">💎</div>
+                <div class="gallery-item">🌟</div>
+            </div>
+
+            <h2>Code Art Showcase</h2>
+            <div class="card-grid fade-in">
+                <div class="card">
+                    <h3>Fibonacci Forge</h3>
+                    <p>Golden ratio spirals generated through recursive smithing algorithms. Each iteration adds strength to the pattern.</p>
+                    <div class="code-block">
+const forge = (n) => n <= 1 ? n : 
+    forge(n-1) + forge(n-2);
+// Divine recursion at work
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Binary World Tree</h3>
+                    <p>Data structures rooted in mythological symbolism. Each branch represents a decision, each leaf a solution.</p>
+                    <div class="code-block">
+class WorldTree {
+    constructor(wisdom) {
+        this.root = wisdom;
+        this.left = null;
+        this.right = null;
+    }
+}
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Network of the Gods</h3>
+                    <p>Visualizing system architecture as divine genealogies. Connections reveal dependencies and data flow.</p>
+                    <div class="code-block">
+const pantheon = new Graph();
+pantheon.addEdge('Zeus', 'Athena');
+pantheon.addEdge('Zeus', 'Hephaestus');
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offerings Section -->
+    <section id="offerings">
+        <div class="container">
+            <h1>Sacred Offerings</h1>
+            
+            <h2>Ways to Contribute</h2>
+            <div class="card-grid fade-in">
+                <div class="card">
+                    <h3>🔥 Share Your Knowledge</h3>
+                    <p>Write tutorials blending mythology with technical concepts. Mentor newcomers in the community forums. Create educational content for the Scriptorium.</p>
+                </div>
+                <div class="card">
+                    <h3>⚒️ Forge New Tools</h3>
+                    <p>Contribute to community projects and repositories. Create mythologically-themed development tools. Share code examples and best practices.</p>
+                </div>
+                <div class="card">
+                    <h3>🎨 Creative Offerings</h3>
+                    <p>Submit artwork for the Gallery. Design mythological programming metaphors. Create visualizations of complex technical concepts.</p>
+                </div>
+                <div class="card">
+                    <h3>📚 Scholarly Contributions</h3>
+                    <p>Research connections between ancient wisdom and modern technology. Document the intersection of mythology and computer science.</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 Community Building</h3>
+                    <p>Welcome new members to the shrine. Organize local meetups and study groups. Foster inclusive discussions and collaborative learning.</p>
+                </div>
+                <div class="card">
+                    <h3>💎 Code Excellence</h3>
+                    <p>Submit exemplary code for others to learn from. Participate in code reviews. Help maintain project quality standards.</p>
+                </div>
+            </div>
+
+            <h2>Recognition System</h2>
+            <div class="stats-grid fade-in">
+                <div class="stat-card">
+                    <div style="font-size: 3rem;">🥉</div>
+                    <div><strong>Bronze Apprentice</strong></div>
+                    <div>First contribution</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 3rem;">🥈</div>
+                    <div><strong>Silver Craftsperson</strong></div>
+                    <div>Regular contributor</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 3rem;">🥇</div>
+                    <div><strong>Golden Smith</strong></div>
+                    <div>Significant contributions</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 3rem;">💎</div>
+                    <div><strong>Divine Artificer</strong></div>
+                    <div>Legendary status</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h1>Temple Oracle</h1>
+            
+            <blockquote style="text-align: center; font-size: 1.3rem; color: var(--primary-gold); margin: 2rem 0;">
+                "Ask, and the forge shall answer through the wisdom of the community."
+            </blockquote>
+
+            <h2>Community Channels</h2>
+            <div class="card-grid fade-in">
+                <div class="card">
+                    <h3>⚒️ Forge Help</h3>
+                    <p>Technical support and troubleshooting. Get help with your code from experienced smiths.</p>
+                    <button class="cta-button" style="width: 100%;">Join Discussion</button>
+                </div>
+                <div class="card">
+                    <h3>🏛️ Mythology & Code</h3>
+                    <p>Discussions blending ancient wisdom with modern programming. Share your insights and learn from others.</p>
+                    <button class="cta-button" style="width: 100%;">Join Discussion</button>
+                </div>
+                <div class="card">
+                    <h3>🎨 Project Showcase</h3>
+                    <p>Share your creations and get feedback. Celebrate the work of fellow digital smiths.</p>
+                    <button class="cta-button" style="width: 100%;">Join Discussion</button>
+                </div>
+            </div>
+
+            <h2>The Hephaestian Virtues</h2>
+            <div class="card fade-in">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; padding: 2rem;">
+                    <div>
+                        <h3>⚡ Persistence</h3>
+                        <p>Great work requires time and repeated effort</p>
+                    </div>
+                    <div>
+                        <h3>🎯 Precision</h3>
+                        <p>Attention to detail separates good from great</p>
+                    </div>
+                    <div>
+                        <h3>⚖️ Pragmatism</h3>
+                        <p>Perfect is the enemy of shipped</p>
+                    </div>
+                    <div>
+                        <h3>🤝 Community</h3>
+                        <p>Even divine smiths need collaborators</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h2 style="color: var(--primary-gold); margin-bottom: 1rem;">The Eternal Forge</h2>
+            <p style="font-size: 1.2rem; font-style: italic; margin-bottom: 2rem;">
+                "Craft boldly, iterate endlessly—the forge is eternal."
+            </p>
+            
+            <div class="social-links">
+                <a href="#">📧</a>
+                <a href="#">💻</a>
+                <a href="#">🔗</a>
+                <a href="#">📚</a>
+            </div>
+            
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--bronze);">
+                <p>🔥 May your code compile cleanly, your bugs be easily found, and your commits bring honor to the eternal forge. 🔥</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+                    © 2025 Hephaestus e-Shrine | Open Source | MIT License | Built with Divine Fire
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Particle generation
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.setProperty('--spark-x', (Math.random() - 0.5) * 100 + 'px');
+            particle.style.setProperty('--spark-y', -Math.random() * 200 + 'px');
+            document.getElementById('particles').appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 8000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 200);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Create sparks for forge animation
+        function createSpark() {
+            const forge = document.querySelector('.forge-animation');
+            if (forge) {
+                const spark = document.createElement('div');
+                spark.className = 'spark';
+                spark.style.left = '50%';
+                spark.style.bottom = '25%';
+                spark.style.setProperty('--spark-x', (Math.random() - 0.5) * 200 + 'px');
+                spark.style.setProperty('--spark-y', -Math.random() * 100 + 'px');
+                forge.appendChild(spark);
+                
+                setTimeout(() => spark.remove(), 1000);
+            }
+        }
+
+        setInterval(createSpark, 200);
+
+        // Hide loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--primary-gold)';
+                }
+            });
+        });
+
+        // Button click effects
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (!this.getAttribute('href') || this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        alert('🔥 Feature coming soon! The forge is still heating up for this one.');
+                    }, 200);
+                }
+            });
+        });
+
+        // Gallery item interactions
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(1.2) rotate(360deg)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 500);
+            });
+        });
+
+        // Add typewriter effect to tagline
+        const tagline = document.querySelector('.tagline');
+        if (tagline) {
+            const text = tagline.textContent;
+            tagline.textContent = '';
+            let i = 0;
+            
+            function typeWriter() {
+                if (i < text.length) {
+                    tagline.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
+                }
+            }
+            
+            setTimeout(typeWriter, 1500);
+        }
+    </script>
+</body>
+</html>
